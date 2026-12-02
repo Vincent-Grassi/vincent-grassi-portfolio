@@ -1,0 +1,65 @@
+---
+description: Design, typography, spacing and layout rules for the portfolio site. Apply when building or editing any page or component.
+alwaysApply: true
+---
+
+# Portfolio design guidelines
+
+Refined, understated engineering journal: ivory background, crimson accent, thin rules, serif headings,
+small mono annotations. Style supports content; it never overshadows it. When in doubt, go smaller and quieter.
+
+All tokens live in `src/index.css` (`@theme`). Use the tokens below; do not add arbitrary values
+like `text-[0.9375rem]` or one-off paddings. Content lives in `src/data/` (typed in `src/types/content.ts`).
+
+## Expressive homepage, practical interior pages
+
+- **Homepage** may be expressive (offset name, illustration, staggered columns) but stays compact:
+  hero ≈ 500–550px tall on desktop, and the start of "Selected projects" is visible on a 900px-tall screen.
+- **Interior pages** (Projects, Experience, Education, future pages) are content-first: `text-page`
+  heading, left-aligned, dense, minimal ornament, no illustrations unless they carry information.
+
+## Type scale (assign by role, never by taste)
+
+| Role | Class | Size (desktop) | Used for |
+| --- | --- | --- | --- |
+| Display | `text-display` | 100px | Homepage name only |
+| Page | `text-page` | 40px | `h1` on interior pages |
+| Headline | `text-headline` | 32px | `h2` section headings |
+| Title | `text-title` | 24px | `h3` entries (lead project, role, school) |
+| Secondary title | `font-serif text-xl` | 20px | Supporting entries |
+| Body | `text-body` (default) | 15px | Paragraphs; `text-ink/80` for descriptive copy |
+| UI | `text-ui` | 14px | Navigation, links, buttons, labels |
+| Annotation | `annotation` | 12px mono | Dates, categories, captions |
+
+Instrument Serif has one weight; never bold it. Wordmark is `text-xl`.
+
+## Layout and spacing
+
+- **Container:** always `<Container>` (max ≈1100px content; padding `px-6 sm:px-10 lg:px-14`).
+- **Section band:** `<Section>` → `py-section md:py-section-lg` (48/56px). Never hand-roll section padding.
+- **Heading → content:** `mt-block` (32px). **Entry → entry:** `gap-y-12` for previews, `py-5` for list rows.
+- **Column gap:** `gap-x-gutter` (40px). Title → body `mt-1.5`/`mt-2`/`mt-3`.
+- **Grid:** stack on mobile, 2-up at `md`, 12-col asymmetric at `lg`. Leave empty columns as whitespace.
+- **Sizes:** project previews ≤ 6 columns wide; hero illustration ≤ 15rem; buttons `px-4 py-2.5 text-ui`;
+  icons 14–18px; avoid `min-h-screen`/viewport-sized sections (only `<Layout>` keeps the footer low on short pages).
+
+## Colour and contrast
+
+- Primary text `ink`; descriptive copy `ink/80`; small secondary text `muted-deep`.
+  `muted` (#77766F) only for large text, icons and illustration linework.
+- Crimson is for emphasis only: active/hover/focus, one illustration highlight, punctuation.
+- No gradients, shadows, glass effects, rounded card grids, or technology badges.
+
+## Interaction and accessibility
+
+- Nav active page = 2px crimson underline on the header rule; keyboard focus shows the same underline.
+  Everything else uses the global crimson `:focus-visible` outline.
+- Hover effects are subtle (colour, 1–4px nudge, ≤1.05 scale). No looping or attention-grabbing animation.
+- Animate with `<Reveal>` / `MotionConfig reducedMotion="user"`; CSS transitions collapse under
+  `prefers-reduced-motion`. Decorative SVGs are `aria-hidden`.
+- External links: `target="_blank" rel="noopener noreferrer"`.
+
+## Content rules
+
+- Never invent facts. Missing info uses `todo('…')` placeholders rendered by `<ContentText>`.
+- Extend existing primitives in `src/components/ui/` rather than adding new patterns or dependencies.

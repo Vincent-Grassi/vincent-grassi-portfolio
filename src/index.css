@@ -1,111 +1,162 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/*
+ * Design tokens
+ * -------------
+ * Single source of truth for colour, type and motion. Tailwind v4 turns every
+ * `--color-*`, `--font-*` and `--text-*` variable below into utilities
+ * (e.g. `bg-ivory`, `text-crimson`, `font-serif`, `text-display`).
+ */
+@theme {
+  /* Palette */
+  --color-ivory: #f5f2e9; /* page background */
+  --color-ink: #242424; /* primary text */
+  --color-paper: #e8e3d8; /* secondary surfaces */
+  --color-crimson: #ac2b37; /* accent */
+  --color-muted: #77766f; /* secondary text — large text, icons, annotations */
+  --color-muted-deep: #5f5e58; /* secondary text at small sizes (meets WCAG AA on ivory + paper) */
+  --color-rule: #d2ccbd; /* thin dividers and illustration linework */
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Typography */
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  /*
+   * Type scale — assign by role, never by taste.
+   *   display   homepage name only
+   *   page      h1 of every interior page
+   *   headline  h2 section headings
+   *   title     h3 entries (projects, roles, schools); `text-xl` for supporting entries
+   *   body      paragraphs                      (15px)
+   *   ui        nav, links, buttons, labels     (14px)
+   *   annotation (utility below) dates, captions, categories (12px mono)
+   */
+  --text-display: clamp(3.25rem, 9vw, 6.25rem);
+  --text-display--line-height: 0.9;
+  --text-display--letter-spacing: -0.03em;
+
+  --text-page: clamp(2rem, 3.6vw, 2.5rem);
+  --text-page--line-height: 1.05;
+  --text-page--letter-spacing: -0.02em;
+
+  --text-headline: clamp(1.625rem, 2.6vw, 2rem);
+  --text-headline--line-height: 1.1;
+  --text-headline--letter-spacing: -0.015em;
+
+  --text-title: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.01em;
+
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.65;
+
+  --text-ui: 0.875rem;
+  --text-ui--line-height: 1.4;
+
+  /*
+   * Spacing rhythm — use these instead of ad-hoc values.
+   *   section  vertical padding of a page band     (py-section md:py-section-lg)
+   *   block    heading → content within a band     (mt-block)
+   *   gutter   gap between columns                 (gap-x-gutter)
+   */
+  --spacing-section: 3rem;
+  --spacing-section-lg: 3.5rem;
+  --spacing-block: 2rem;
+  --spacing-gutter: 2.5rem;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --container-page: 74.75rem; /* ≈1100px of content once horizontal padding is subtracted */
+  --header-height: 3.5rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Instrument Serif ships a single weight — never synthesise bold. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-crimson);
+    color: var(--color-ivory);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-crimson);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+/* Marks content that still needs real information (see src/types/content.ts). */
+@utility placeholder {
+  color: var(--color-muted-deep);
+  font-style: italic;
+  text-decoration: underline dashed;
+  text-decoration-color: var(--color-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+/*
+ * Fills exactly the viewport below the sticky header (header + 1px rule).
+ * Homepage hero only — every other section and page keeps content-driven height.
+ * `svh` keeps it stable as mobile browser toolbars show/hide; content may still grow it.
+ */
+@utility min-h-hero {
+  min-height: calc(100svh - var(--header-height) - 1px);
+}
+
+/* Small monospaced annotation text. */
+@utility annotation {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--color-muted-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }
