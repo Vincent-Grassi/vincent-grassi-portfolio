@@ -5,7 +5,7 @@ import { ProjectPreview } from '../../components/illustrations/ProjectPreview'
 import { ContentText } from '../../components/ui/ContentText'
 import { Reveal } from '../../components/ui/Reveal'
 import { Section, SectionHeading } from '../../components/ui/Section'
-import { TextLink } from '../../components/ui/TextLink'
+import { ExternalTextLink, TextLink } from '../../components/ui/TextLink'
 import type { Project } from '../../types/content'
 
 function ProjectMeta({ project }: { project: Project }) {
@@ -18,7 +18,29 @@ function ProjectMeta({ project }: { project: Project }) {
   )
 }
 
-function ProjectTitle({ project, large }: { project: Project; large?: boolean }) {
+function ProjectTitle({
+  project,
+  large,
+  stretchedTo,
+}: {
+  project: Project
+  large?: boolean
+  /** Makes the title a link whose hit area covers the whole (relative) card. */
+  stretchedTo?: string
+}) {
+  const content = (
+    <>
+      <ContentText value={project.title} />
+      <ArrowUpRight
+        size={large ? 18 : 16}
+        strokeWidth={1.5}
+        aria-hidden="true"
+        className="mt-0.5 shrink-0 -translate-x-1 translate-y-1 text-crimson opacity-0 transition duration-300 ease-editorial group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+      />
+    </>
+  )
+  const inner = 'inline-flex items-start gap-2'
+
   return (
     <h3
       className={
@@ -27,15 +49,13 @@ function ProjectTitle({ project, large }: { project: Project; large?: boolean })
           : 'mt-1.5 font-serif text-xl leading-tight tracking-tight text-ink'
       }
     >
-      <span className="inline-flex items-start gap-2">
-        <ContentText value={project.title} />
-        <ArrowUpRight
-          size={large ? 18 : 16}
-          strokeWidth={1.5}
-          aria-hidden="true"
-          className="mt-0.5 shrink-0 -translate-x-1 translate-y-1 text-crimson opacity-0 transition duration-300 ease-editorial group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
-        />
-      </span>
+      {stretchedTo ? (
+        <Link to={stretchedTo} className={`${inner} after:absolute after:inset-0`}>
+          {content}
+        </Link>
+      ) : (
+        <span className={inner}>{content}</span>
+      )}
     </h3>
   )
 }
@@ -52,28 +72,41 @@ export function SelectedProjects() {
 
       {/* Lead project: wide preview with its description set beside it. */}
       <Reveal className="mt-block">
-        <Link
-          to="/projects"
-          className="group grid gap-x-gutter gap-y-5 lg:grid-cols-12"
-        >
+        <div className="group relative grid gap-x-gutter gap-y-5 lg:grid-cols-12">
           <ProjectPreview
             preview={feature.preview}
             className="aspect-16/10 lg:col-span-6"
           />
           <div className="flex flex-col justify-end lg:col-span-4 lg:col-start-8">
             <ProjectMeta project={feature} />
-            <ProjectTitle project={feature} large />
-            <p className="mt-3 max-w-xs text-body text-ink/80">
+            <ProjectTitle project={feature} large stretchedTo={`/projects/${feature.slug}`} />
+            <p className="mt-3 max-w-sm text-body text-ink/80">
               <ContentText value={feature.summary} />
             </p>
+            {feature.role && (
+              <p className="mt-4 text-ui font-medium text-ink">{feature.role}</p>
+            )}
+            {(feature.featuredTechnologies ?? feature.technologies) && (
+              <p className={feature.role ? 'annotation mt-1.5' : 'annotation mt-4'}>
+                {(feature.featuredTechnologies ?? feature.technologies)?.join(' · ')}
+              </p>
+            )}
+            {feature.github && (
+              <ExternalTextLink
+                href={feature.github}
+                className="relative z-10 mt-4 self-start"
+              >
+                GitHub
+              </ExternalTextLink>
+            )}
           </div>
-        </Link>
+        </div>
       </Reveal>
 
       {/* Supporting projects: staggered columns rather than a uniform grid. */}
       <div className="mt-12 grid gap-x-gutter gap-y-12 md:grid-cols-2 lg:mt-14 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
-          <Link to="/projects" className="group block">
+          <Link to={`/projects/${second.slug}`} className="group block">
             <ProjectPreview preview={second.preview} className="aspect-16/10" />
             <div className="mt-3">
               <ProjectMeta project={second} />
@@ -86,7 +119,7 @@ export function SelectedProjects() {
         </Reveal>
 
         <Reveal delay={0.1} className="lg:col-span-4 lg:col-start-8 lg:mt-12">
-          <Link to="/projects" className="group block">
+          <Link to={`/projects/${third.slug}`} className="group block">
             <ProjectPreview preview={third.preview} className="aspect-4/3" />
             <div className="mt-3">
               <ProjectMeta project={third} />

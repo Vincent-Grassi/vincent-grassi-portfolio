@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
+import { Waves } from 'lucide-react'
 import { cx } from '../../lib/cx'
-import type { Project } from '../../types/content'
+import type { PreviewIcon, PreviewKind, Project } from '../../types/content'
 
 /**
  * Preview frame for a project. Shows the real image when `preview.image`
@@ -131,11 +132,13 @@ function Layers() {
   )
 }
 
-const drawings: Record<Project['preview']['kind'], () => ReactNode> = {
+const drawings: Record<PreviewKind, () => ReactNode> = {
   network: Network,
   series: Series,
   layers: Layers,
 }
+
+const icons = { waves: Waves } satisfies Record<PreviewIcon, typeof Waves>
 
 interface ProjectPreviewProps {
   preview: Project['preview']
@@ -143,7 +146,8 @@ interface ProjectPreviewProps {
 }
 
 export function ProjectPreview({ preview, className }: ProjectPreviewProps) {
-  const Drawing = drawings[preview.kind]
+  const Drawing = preview.kind ? drawings[preview.kind] : undefined
+  const Icon = preview.icon ? icons[preview.icon] : undefined
 
   return (
     <div
@@ -158,6 +162,16 @@ export function ProjectPreview({ preview, className }: ProjectPreviewProps) {
           alt={preview.alt ?? ''}
           className="size-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
         />
+      ) : Icon ? (
+        // Same size / stroke as the project arrow icons; quiet until a real image exists.
+        <div className="flex size-full items-center justify-center text-muted-deep">
+          <Icon size={18} strokeWidth={1.5} aria-hidden="true" />
+        </div>
+      ) : !Drawing ? (
+        // No image yet and no drawing requested: an empty frame reserved for a screenshot.
+        <span className="annotation absolute bottom-3 left-4">
+          Screenshot to come
+        </span>
       ) : (
         <>
           <svg
