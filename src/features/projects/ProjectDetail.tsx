@@ -5,8 +5,29 @@ import { ContentText } from '../../components/ui/ContentText'
 import { Container } from '../../components/ui/Container'
 import { Reveal } from '../../components/ui/Reveal'
 import { ExternalTextLink } from '../../components/ui/TextLink'
-import type { Project, ProjectImage } from '../../types/content'
+import type { Content, Project, ProjectImage, ProjectSection } from '../../types/content'
+import { ProjectFlowDiagram } from './ProjectFlowDiagram'
 import { ProjectVideo } from './ProjectVideo'
+
+function OverviewText({ overview }: { overview: Content }) {
+  if (typeof overview === 'string' && overview.includes('\n\n')) {
+    return (
+      <div className="flex max-w-prose flex-col gap-4">
+        {overview.split('\n\n').map((paragraph) => (
+          <p key={paragraph} className="text-body text-ink/80">
+            {paragraph}
+          </p>
+        ))}
+      </div>
+    )
+  }
+
+  return (
+    <p className="max-w-prose text-body text-ink/80">
+      <ContentText value={overview} />
+    </p>
+  )
+}
 
 function DetailSection({
   title,
@@ -49,6 +70,93 @@ function Figures({ images }: { images: readonly ProjectImage[] }) {
         <Figure key={image.src} image={image} />
       ))}
     </div>
+  )
+}
+
+function FigureGallery({
+  images,
+  caption,
+}: {
+  images: readonly ProjectImage[]
+  caption?: string
+}) {
+  return (
+    <figure>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {images.map((image) => (
+          <img
+            key={image.src}
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            loading="lazy"
+            className="h-auto w-full border border-rule"
+          />
+        ))}
+      </div>
+      {caption && <figcaption className="annotation mt-2 max-w-prose">{caption}</figcaption>}
+    </figure>
+  )
+}
+
+function ProjectSectionContent({ section }: { section: ProjectSection }) {
+  const hasAside = Boolean(section.figuresAside && section.figures?.length)
+  const hasFiguresBelow = Boolean(section.figures?.length) && !section.figuresAside
+  const hasText = Boolean(section.paragraphs?.length)
+  const spacer = hasText || hasAside || hasFiguresBelow
+
+  return (
+    <>
+      {hasText &&
+        (hasAside ? (
+          <div className="grid gap-x-gutter gap-y-6 md:grid-cols-12 md:items-start">
+            <div className="flex max-w-prose flex-col gap-4 md:col-span-7">
+              {section.paragraphs!.map((paragraph) => (
+                <p key={paragraph} className="text-body text-ink/80">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+            {section.figures && (
+              <div className="md:col-span-5">
+                <Figures images={section.figures} />
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="flex max-w-prose flex-col gap-4">
+            {section.paragraphs!.map((paragraph) => (
+              <p key={paragraph} className="text-body text-ink/80">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        ))}
+
+      {hasFiguresBelow && section.figures && (
+        <div className={hasText ? 'mt-6' : undefined}>
+          <Figures images={section.figures} />
+        </div>
+      )}
+
+      {section.imageGallery && (
+        <div className={spacer ? 'mt-6' : undefined}>
+          <FigureGallery
+            images={section.imageGallery.images}
+            caption={section.imageGallery.caption}
+          />
+        </div>
+      )}
+
+      {section.flowDiagram && (
+        <div className={spacer || section.imageGallery ? 'mt-6' : undefined}>
+          <ProjectFlowDiagram diagram={section.flowDiagram} />
+        </div>
+      )}
+
+      {section.note && <p className="annotation mt-4 max-w-prose">{section.note}</p>}
+    </>
   )
 }
 
@@ -171,6 +279,7 @@ export function ProjectDetail({ project }: { project: Project }) {
     architecture,
     technologies,
     github,
+    publication,
   } = project
 
   return (
@@ -200,6 +309,16 @@ export function ProjectDetail({ project }: { project: Project }) {
           </h1>
           {project.subtitle && (
             <p className="mt-2 font-serif text-xl text-muted-deep">{project.subtitle}</p>
+          )}
+          {project.schedule && (
+            <dl className="mt-4 flex flex-col gap-3">
+              {project.schedule.map((entry) => (
+                <div key={entry.label}>
+                  <dt className="annotation">{entry.label}</dt>
+                  <dd className="mt-1 text-ui text-ink">{entry.dates}</dd>
+                </div>
+              ))}
+            </dl>
           )}
           <p className="mt-4 text-body text-ink/80">
             <ContentText value={project.summary} />
@@ -246,6 +365,14 @@ export function ProjectDetail({ project }: { project: Project }) {
               </ExternalTextLink>
             </div>
           )}
+          {publication && (
+            <div>
+              <h2 className="annotation">Published research</h2>
+              <ExternalTextLink href={publication.href} className="mt-2">
+                {publication.label}
+              </ExternalTextLink>
+            </div>
+          )}
         </aside>
 
         <div className="flex flex-col gap-10 lg:col-span-8 lg:col-start-5">
@@ -254,9 +381,7 @@ export function ProjectDetail({ project }: { project: Project }) {
               title={video ? 'Project Overview & Demonstration' : 'Project Overview'}
             >
               {overview && (
-                <p className="max-w-prose text-body text-ink/80">
-                  <ContentText value={overview} />
-                </p>
+                <OverviewText overview={overview} />
               )}
               {video && (
                 <div className={overview ? 'mt-6' : undefined}>
@@ -264,14 +389,18 @@ export function ProjectDetail({ project }: { project: Project }) {
                 </div>
               )}
               {screenshots && (
-                <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                <div
+                  className={`mt-6 grid gap-6 ${screenshots.length > 1 ? 'sm:grid-cols-2' : ''}`}
+                >
                   {screenshots.map((shot) => (
                     <figure key={shot.src}>
                       <img
                         src={shot.src}
                         alt={shot.alt}
+                        width={shot.width}
+                        height={shot.height}
                         loading="lazy"
-                        className="w-full border border-rule"
+                        className="h-auto w-full border border-rule"
                       />
                       {shot.caption && (
                         <figcaption className="annotation mt-2">
@@ -287,21 +416,23 @@ export function ProjectDetail({ project }: { project: Project }) {
 
           {sections?.map((section) => (
             <DetailSection key={section.title} title={section.title}>
-              {section.paragraphs?.map((paragraph) => (
-                <p key={paragraph} className="max-w-prose text-body text-ink/80">
-                  {paragraph}
-                </p>
-              ))}
-              {section.figures && (
-                <div className={section.paragraphs ? 'mt-6' : undefined}>
-                  <Figures images={section.figures} />
-                </div>
-              )}
-              {section.note && (
-                <p className="annotation mt-4 max-w-prose">{section.note}</p>
-              )}
+              <ProjectSectionContent section={section} />
             </DetailSection>
           ))}
+
+          {publication && (
+            <DetailSection title="Published Research">
+              {publication.summary && (
+                <p className="max-w-prose text-body text-ink/80">{publication.summary}</p>
+              )}
+              <ExternalTextLink
+                href={publication.href}
+                className={publication.summary ? 'mt-5 inline-flex' : 'inline-flex'}
+              >
+                {publication.label}
+              </ExternalTextLink>
+            </DetailSection>
+          )}
 
           {contributions && (
             <DetailSection title="My Contributions">

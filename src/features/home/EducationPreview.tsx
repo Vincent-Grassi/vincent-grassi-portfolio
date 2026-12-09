@@ -1,27 +1,20 @@
+import { GraduationCap } from 'lucide-react'
 import { education } from '../../data/education'
-import { ContentText } from '../../components/ui/ContentText'
 import { Reveal } from '../../components/ui/Reveal'
 import { Section, SectionHeading } from '../../components/ui/Section'
 import { TextLink } from '../../components/ui/TextLink'
 
-/** Logo slot: shows the real logo once `education.logo` is set, otherwise a labelled placeholder. */
 function LogoSlot() {
   return (
-    <div
-      className="flex aspect-square w-24 shrink-0 items-center justify-center border border-dashed border-muted bg-ivory p-3 text-center sm:w-28"
-      role={education.logo ? undefined : 'img'}
-      aria-label={education.logo ? undefined : `${education.shortName} logo placeholder`}
-    >
+    <div className="flex aspect-square w-24 shrink-0 items-center justify-center border border-rule bg-ivory sm:w-28">
       {education.logo ? (
         <img
           src={education.logo}
-          alt={`${education.institution} logo`}
-          className="max-h-full max-w-full object-contain"
+          alt=""
+          className="max-h-[70%] max-w-[70%] object-contain"
         />
       ) : (
-        <span className="annotation">
-          [{education.shortName} logo]
-        </span>
+        <GraduationCap size={22} strokeWidth={1.5} className="text-muted" aria-hidden="true" />
       )}
     </div>
   )
@@ -40,12 +33,13 @@ export function EducationPreview() {
           <LogoSlot />
           <div>
             <h3 className="text-title text-ink">{education.institution}</h3>
-            <p className="mt-2 text-body text-ink">
-              {education.field}
-            </p>
+            <p className="mt-2 text-body text-ink">{education.degreeShort}</p>
             <p className="text-body text-muted-deep">Minor in {education.minor}</p>
             <p className="annotation mt-4">
-              <ContentText value={education.dates} />
+              Expected Graduation: {education.expectedGraduation}
+            </p>
+            <p className="annotation mt-1">
+              GPA: {education.gpa.value} / {education.gpa.scale}
             </p>
           </div>
         </Reveal>

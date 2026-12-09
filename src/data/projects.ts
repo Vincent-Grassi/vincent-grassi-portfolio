@@ -10,6 +10,145 @@ import { todo, type Project } from '../types/content'
  */
 export const projects: readonly Project[] = [
   {
+    slug: 'agricultural-robotics-ai-research-morocco',
+    title: 'Agricultural Robotics & AI Research in Morocco',
+    shortTitle: 'Agricultural Robotics & AI Research',
+    cardSubtitle: 'International Research Project in Morocco',
+    summary:
+      'Developed an AI-powered robotic prototype for agricultural monitoring in collaboration with researchers at Mohammed VI Polytechnic University in Morocco. Integrated computer vision, embedded machine learning, automated camera tracking, and a full-stack monitoring application.',
+    subtitle: 'Interactive Qualifying Project (IQP)',
+    category: 'AI, Robotics & Full-Stack Development',
+    year: todo('Year'),
+    context:
+      'Worcester Polytechnic Institute & Mohammed VI Polytechnic University (UM6P)',
+    schedule: [
+      { label: 'Research Preparation', dates: 'January 10 – March 6' },
+      { label: 'On-Site Research in Morocco', dates: 'March 14 – May 5' },
+    ],
+    technologies: [
+      'Python',
+      'YOLOv8',
+      'PyTorch',
+      'OpenCV',
+      'Roboflow',
+      'Ultralytics',
+      'Raspberry Pi 5',
+      'Linux',
+      'Prisma',
+      'JavaScript',
+      'REST APIs',
+      'Computer Vision',
+      'Embedded AI',
+      'Robotics',
+    ],
+    featuredTechnologies: ['Python', 'YOLOv8', 'Raspberry Pi', 'OpenCV', 'Roboflow'],
+    overview:
+      "As part of WPI's Interactive Qualifying Project, I traveled to Morocco to collaborate with an interdisciplinary research team and researchers from Mohammed VI Polytechnic University (UM6P). Our objective was to investigate how artificial intelligence and robotics could address agricultural challenges faced by small-scale Moroccan farmers.\n\nThrough agricultural research and conversations with local farmers, we narrowed our focus to rodent detection and monitoring. We developed a robotic prototype capable of identifying rodents through computer vision and automatically adjusting its camera orientation to track their movements. A supporting web application demonstrated how recorded observations could be stored and reviewed.\n\nMy primary contributions involved computer vision, machine learning, embedded computing, backend development, and system integration.",
+    screenshots: [
+      {
+        src: '/experience/prototype-iqp.png',
+        alt: 'Robotic prototype with a camera mount and electronics on a work surface in a research lab.',
+        caption: 'AI-powered robotic prototype developed for agricultural monitoring.',
+        width: 1260,
+        height: 686,
+      },
+    ],
+    sections: [
+      {
+        title: 'Agricultural Research & Fieldwork',
+        paragraphs: [
+          'Before traveling to Morocco, our team spent approximately two months researching agricultural practices, emerging technologies, and potential applications of robotics.',
+          'Our initial research explored adaptive bird deterrence, but discussions with agricultural stakeholders helped redirect the project toward rodent monitoring. Throughout development, we considered component costs, local availability, maintenance requirements, and the accessibility of the technology to small-scale farmers.',
+          'Working directly with agricultural stakeholders helped us establish technical requirements around practical needs rather than relying solely on assumptions about how the technology might be used.',
+        ],
+        imageGallery: {
+          images: [
+            {
+              src: '/experience/farmer-1-iqp.jpg',
+              alt: 'Conversation with a local farmer in a rural agricultural setting in Morocco.',
+              width: 1024,
+              height: 768,
+            },
+            {
+              src: '/experience/farmer-2-iqp.JPG',
+              alt: 'Field visit with agricultural stakeholders among crops and farmland in Morocco.',
+              width: 1600,
+              height: 1204,
+            },
+          ],
+          caption: 'Agricultural fieldwork and conversations with local farmers in Morocco.',
+        },
+      },
+      {
+        title: 'Computer Vision & Machine Learning',
+        paragraphs: [
+          'I trained a custom YOLOv8 object detection model to identify rodents, using Roboflow to manage annotated datasets and pretrained YOLOv8 Nano weights through transfer learning.',
+          'Using Python, OpenCV, and Ultralytics, I developed software for real-time detection and tracking. The system processed bounding-box coordinates, confidence scores, and tracking identifiers to determine the position and movement of detected animals.',
+          'The lightweight model was selected with embedded hardware constraints in mind, allowing inference to run locally without relying on cloud-based processing.',
+        ],
+      },
+      {
+        title: 'Embedded Computing & Robotics',
+        paragraphs: [
+          "I deployed the trained model on a Raspberry Pi 5 and integrated it with the robotic prototype's camera and motor-control system.",
+          'Detection coordinates were used to inform physical camera movements, allowing the robot to automatically adjust its camera orientation and follow detected animals. This involved working with camera interfaces, servo motors, GPIO, and serial communication.',
+          'I also developed modular Python components for camera capture, object detection, model training, and system execution, while troubleshooting the integration between software and physical hardware.',
+        ],
+        figuresAside: true,
+        figures: [
+          {
+            src: '/experience/Circuit.webp',
+            alt: 'Close-up of a small computer, motor driver board, and ribbon cables assembled for the robotic prototype.',
+            caption: 'Electronic components and circuitry used in the robotic prototype.',
+            width: 1400,
+            height: 1050,
+          },
+        ],
+        flowDiagram: {
+          entry: 'Camera',
+          hub: 'Raspberry Pi 5 running YOLOv8',
+          branches: [
+            { via: 'Motor Control', target: 'Automated Camera Tracking' },
+            { via: 'Backend REST API', target: 'Agricultural Monitoring Application' },
+          ],
+        },
+      },
+      {
+        title: 'Agricultural Monitoring Application',
+        paragraphs: [
+          'To extend the functionality of the robotic prototype beyond real-time detection, our team developed a web application for reviewing recorded observations.',
+          'My contributions focused primarily on backend development and system integration, with additional frontend work. I developed REST API functionality for receiving detection records and video uploads, implemented database operations using Prisma, and connected recorded media and tracking information to the application.',
+          'The application demonstrated how observations collected by the robot could be retained and reviewed by farmers and researchers.',
+        ],
+      },
+      {
+        title: 'Testing & Findings',
+        paragraphs: [
+          'We evaluated the prototype under different conditions, including nighttime infrared imagery, varying detection distances, and the presence of other animals.',
+          'Although the system demonstrated the potential of embedded computer vision for agricultural monitoring, testing revealed limitations. Detection effectiveness decreased beyond approximately five meters, and other animals were occasionally misclassified as rodents.',
+          'Further field testing and improvements to the training dataset would be necessary before the system could be reliably deployed in agricultural environments.',
+        ],
+      },
+      {
+        title: 'International Collaboration',
+        paragraphs: [
+          'Working in Morocco gave me the opportunity to collaborate with university researchers, agricultural stakeholders, and students from different academic disciplines.',
+          'The project required us to balance technical development with economic feasibility and the practical challenges of introducing new technologies into resource-constrained environments. It also gave me experience adapting technical solutions based on stakeholder feedback and local requirements.',
+        ],
+      },
+    ],
+    publication: {
+      href: 'https://digital.wpi.edu/concern/student_works/6w924h574?locale=en',
+      label: 'View Published Research & Source Code',
+      summary:
+        'The complete research report, supplementary materials, and source code are available through WPI\'s digital research repository.',
+    },
+    preview: {
+      image: '/experience/prototype-iqp.png',
+      alt: 'AI-powered robotic prototype developed for agricultural monitoring.',
+    },
+  },
+  {
     slug: 'mass-general-brigham',
     title: 'Mass General Brigham',
     summary:

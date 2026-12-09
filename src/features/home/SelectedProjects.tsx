@@ -6,6 +6,7 @@ import { ContentText } from '../../components/ui/ContentText'
 import { Reveal } from '../../components/ui/Reveal'
 import { Section, SectionHeading } from '../../components/ui/Section'
 import { ExternalTextLink, TextLink } from '../../components/ui/TextLink'
+import { projectCardTitle } from '../../lib/project'
 import type { Project } from '../../types/content'
 
 function ProjectMeta({ project }: { project: Project }) {
@@ -30,7 +31,7 @@ function ProjectTitle({
 }) {
   const content = (
     <>
-      <ContentText value={project.title} />
+      <ContentText value={projectCardTitle(project)} />
       <ArrowUpRight
         size={large ? 18 : 16}
         strokeWidth={1.5}
@@ -80,6 +81,9 @@ export function SelectedProjects() {
           <div className="flex flex-col justify-end lg:col-span-4 lg:col-start-8">
             <ProjectMeta project={feature} />
             <ProjectTitle project={feature} large stretchedTo={`/projects/${feature.slug}`} />
+            {feature.cardSubtitle && (
+              <p className="mt-1 font-serif text-xl text-muted-deep">{feature.cardSubtitle}</p>
+            )}
             <p className="mt-3 max-w-sm text-body text-ink/80">
               <ContentText value={feature.summary} />
             </p>
@@ -111,6 +115,9 @@ export function SelectedProjects() {
             <div className="mt-3">
               <ProjectMeta project={second} />
               <ProjectTitle project={second} />
+              {second.cardSubtitle && (
+                <p className="mt-1 font-serif text-xl text-muted-deep">{second.cardSubtitle}</p>
+              )}
               <p className="mt-2 max-w-sm text-body text-ink/80">
                 <ContentText value={second.summary} />
               </p>
@@ -124,6 +131,9 @@ export function SelectedProjects() {
             <div className="mt-3">
               <ProjectMeta project={third} />
               <ProjectTitle project={third} />
+              {third.cardSubtitle && (
+                <p className="mt-1 font-serif text-xl text-muted-deep">{third.cardSubtitle}</p>
+              )}
               <p className="mt-2 max-w-sm text-body text-ink/80">
                 <ContentText value={third.summary} />
               </p>

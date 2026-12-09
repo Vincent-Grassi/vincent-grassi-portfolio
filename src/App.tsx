@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router'
 import { MotionConfig } from 'motion/react'
 import { Layout } from './components/layout/Layout'
 import { EducationPage } from './pages/EducationPage'
+import { ExperienceDetailPage } from './pages/ExperienceDetailPage'
 import { ExperiencePage } from './pages/ExperiencePage'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -18,6 +19,7 @@ function App() {
           <Route path="projects" element={<ProjectsPage />} />
           <Route path="projects/:slug" element={<ProjectDetailPage />} />
           <Route path="experience" element={<ExperiencePage />} />
+          <Route path="experience/:slug" element={<ExperienceDetailPage />} />
           <Route path="education" element={<EducationPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

@@ -1,10 +1,10 @@
-import { PlaceholderPage } from './PlaceholderPage'
+import { EducationPageContent } from '../features/education/EducationPageContent'
 
 export function EducationPage() {
   return (
-    <PlaceholderPage
-      title="Education"
-      description="Academic background at Worcester Polytechnic Institute."
-    />
+    <>
+      <title>Education — Vincent Grassi</title>
+      <EducationPageContent />
+    </>
   )
 }
